@@ -35,7 +35,7 @@ the Mastermind solution tree has been computed and different visualization optio
 The solution tree has been computed using the Python program ``The Computer as Master Mind.py`` provided in this repository.
 It seems to coincide with Knuth's tree.
 The tree can be visualized using GraphViz dot (see ``The Computer as Master Mind Vis.py``) as a static tree.
-Since it is rather large, an `interactive tree visualization and navigation tool`__ has been developed as well.
+Since it is rather large, an interactive tree visualization and navigation tool has been developed as well: `link to the live version`__.
 
 __ http://tinoweinkauf.net/notes/mastermind.html
 
