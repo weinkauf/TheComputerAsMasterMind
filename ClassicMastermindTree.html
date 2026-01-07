@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<head>
+<title>Mastermind Solution Tree Explorer</title>
+<meta content="Tino Weinkauf" name="author"/>
+
+<style>
+
+html, body
+{
+  width: 99%;
+  height: 99%;
+  background: white;
+}
+
+a
+{
+  color: #500000;
+  text-decoration: none;
+}
+
+a:hover, a:active
+{
+  color: #900000;
+  text-decoration: underline;
+}
+
+/* Container for the tree and the explanations. */
+#MastermindContainer
+{
+  width: 80vmin;
+  margin: 0 auto;
+/*  margin: 0 10% 0 30%;*/
+}
+
+#MastermindExplanation > ol
+{
+  padding-inline-start: 2ex;
+  list-style-position: outside;
+}
+
+/* Explanations and breadcumbs. */
+#MastermindBreadcrumbContainer, #MastermindExplanation
+{
+  width: 100%;
+  padding: 2ex;
+  border: 2px dashed gray;
+  border-radius: 2ex;
+  margin-bottom: 2ex;
+}
+
+
+/* The grid. */
+#MastermindSolutionTreeExplorer
+{
+  display: grid;
+  width: 100%;
+/*  margin: 0 auto;*/
+/*  margin: 0 10% 0 30%;*/
+
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 1ex;
+
+  padding: 2ex;
+  border: 3px dashed black;
+  border-radius: 2ex;
+}
+
+/* Individual cells in the grid. */
+#MastermindSolutionTreeExplorer > div
+{
+  background: #AAAAAA;
+  aspect-ratio: 1 / 1;
+}
+
+/* The content of individual cells in the grid representing children of the current subtree root. */
+#MastermindSolutionTreeExplorer .child
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: larger;
+}
+
+/* Non-sensical cells in the grid. */
+#bw, #b1w4, #b2w4, #b2w3, #b3w4, #b3w3, #b3w2, #b4w4, #b4w3, #b4w2, #b4w1
+{
+  background: none !important;
+}
+
+/* Left column and top row showing the pins. */
+#b1, #b2, #b3, #b4,
+#w1, #w2, #w3, #w4
+{
+  display: grid;
+  grid-template-areas:
+    "a b"
+    "c d";
+
+  gap: 2ex;
+  padding: 2ex;
+}
+
+/* Black pins in the left column. */
+#b4 > #p0, #b4 > #p1, #b4 > #p2, #b4 > #p3,
+#b3 > #p0, #b3 > #p1, #b3 > #p2,
+#b2 > #p0, #b2 > #p1,
+#b1 > #p0
+{
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #555, #000) !important;
+}
+
+/* White pins in the top row. */
+#w4 > #p0, #w4 > #p1, #w4 > #p2, #w4 > #p3,
+#w3 > #p0, #w3 > #p1, #w3 > #p2,
+#w2 > #p0, #w2 > #p1,
+#w1 > #p0
+{
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #555) !important;
+}
+
+</style>
+</head>
+<body>
+
+<div id="MastermindContainer">
+
+<div id="MastermindExplanation">
+  <ol>
+    <li>Enter 'AABB' as the first guess.</li>
+    <li>Mastermind's answer is a number of black and white pins, indicating a particular cell in the matrix below.</li>
+    <li>Use the code in the cell as the next guess. Click on the cell and repeat the process.</li>
+  </ol>
+</div>
+
+<div id="MastermindBreadcrumbContainer">
+  <p>Current path: <span id="MastermindBreadcrumb">AABB</span></p>
+</div>
+
+<div id="MastermindSolutionTreeExplorer">
+
+  <div id="bw"></div>
+  <div id="w0">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="w1">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>    
+  </div>
+  <div id="w2">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="w3">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="w4">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+
+  <div id="b0"></div>
+  <div id="b0w0" class="child"></div>
+  <div id="b0w1" class="child"></div>
+  <div id="b0w2" class="child"></div>
+  <div id="b0w3" class="child"></div>
+  <div id="b0w4" class="child"></div>
+
+  <div id="b1">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="b1w0" class="child"></div>
+  <div id="b1w1" class="child"></div>
+  <div id="b1w2" class="child"></div>
+  <div id="b1w3" class="child"></div>
+  <div id="b1w4" class="child"></div>
+
+  <div id="b2">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="b2w0" class="child"></div>
+  <div id="b2w1" class="child"></div>
+  <div id="b2w2" class="child"></div>
+  <div id="b2w3" class="child"></div>
+  <div id="b2w4" class="child"></div>
+
+  <div id="b3">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="b3w0" class="child"></div>
+  <div id="b3w1" class="child"></div>
+  <div id="b3w2" class="child"></div>
+  <div id="b3w3" class="child"></div>
+  <div id="b3w4" class="child"></div>
+
+  <div id="b4">
+      <div id="p0"></div>
+      <div id="p1"></div>
+      <div id="p2"></div>
+      <div id="p3"></div>
+  </div>
+  <div id="b4w0" class="child"></div>
+  <div id="b4w1" class="child"></div>
+  <div id="b4w2" class="child"></div>
+  <div id="b4w3" class="child"></div>
+  <div id="b4w4" class="child"></div>
+
+</div>
+</div>
+
+<script src="ClassicMastermindTreeVis.js"></script>
+<script>
+
+
+///////// HTML Basic Functions /////////////////////
+
+function CreateNode(type, className, id)
+{
+  let newNode = document.createElement(type);
+  if (className != 'none' && className !== undefined)
+  {
+    newNode.classList.add(className);
+  }
+  if (id !== undefined)
+  {
+    newNode.setAttribute("id", id);
+  }
+
+  return newNode;
+}
+
+
+///////// URL and History Manipulation /////////////////////
+
+function SetURLParams(Path)
+{
+  var Params = new URLSearchParams();
+  Params.set("Path", Path);
+
+  // Check if this updates anything
+  var OldSearchString = window.location.search;
+  if (OldSearchString[0] === '?') OldSearchString = OldSearchString.substring(1);
+  const NewSearchString = Params.toString();
+  if (OldSearchString !== NewSearchString)
+  {
+    var NewURL = new URL(window.location.href);
+    NewURL.search = NewSearchString;
+    window.history.pushState({}, document.title, NewURL);
+  }
+}
+
+function GetURLParams()
+{
+  const Params = new URLSearchParams(window.location.search);
+
+  Path = Params.get("Path");
+  if (Path === null) Path = "";
+
+  return Path;
+}
+
+function CreateContent()
+{
+  // Get URL parameters and update the content
+  Path = GetURLParams();
+  FillMatrix(Path);
+}
+
+// If we get called with a specific path, for example.
+window.addEventListener('popstate', CreateContent);
+
+
+function GetChildPath(ParentPath, ChildAnswerIdx)
+{
+  return ParentPath + (ParentPath != "" ? "." : "") + ChildAnswerIdx.toString();
+}
+
+function CreateUpdateCall(ParentPath, ChildAnswerIdx)
+{
+  const ChildPath = GetChildPath(ParentPath, ChildAnswerIdx);
+
+  var UpdateCallString = "FillMatrix("
+                       + `\"${ChildPath}\"`
+                       + "); return false;";
+
+  return UpdateCallString;
+}
+
+
+///////// Mastermind-related Functions and Content Creation /////////////////////
+
+ReverseIndexLookup =
+[
+  [0,4], [0,3], [0,2], [0,1], [0,0],
+  [1,3], [1,2], [1,1], [1,0],
+  [2,2], [2,1], [2,0],
+  [3,1], [3,0],
+  [4,0]
+];
+
+function GetBWStringLinear(LinearIndex)
+{
+  BW = ReverseIndexLookup[LinearIndex];
+  return `b${BW[0]}w${BW[1]}`;  
+}
+
+// Find node via path string with this syntax:
+// AnswerIdx.AnswerIdx.AnswerIdx ...
+function FindTreeNode(Path)
+{
+  // Generate and return a path for the node we will actually return.
+  // In the ideal case, it is identical to Path, but not if a wrong path is given.
+  var ParentPath = "";
+
+  // Start searching from the root
+  var Parent = Tree;
+  for (const ChildIdx of Path.split('.'))
+  {
+    if (ChildIdx !== undefined && ChildIdx !== "")
+    {
+      const Child = Parent.children.find((c) => c.AnswerIdx == parseInt(ChildIdx));
+      if (Child === undefined) break;
+
+      Parent = Child;
+      ParentPath = GetChildPath(ParentPath, Child.AnswerIdx);
+    }
+  }
+
+  return [Parent, ParentPath];
+}
+
+
+function SetBreadcrumb(Path)
+{
+  Breadcrumb = Tree.name;
+
+  // Start searching from the root
+  var Parent = Tree;
+  for (const ChildIdx of Path.split('.'))
+  {
+    if (ChildIdx !== undefined && ChildIdx !== "")
+    {
+      const Child = Parent.children.find((c) => c.AnswerIdx == parseInt(ChildIdx));
+      if (Child === undefined) break;
+
+      Parent = Child;
+      Breadcrumb += " | " + Child.name;
+    }
+  }
+
+  BC = document.getElementById("MastermindBreadcrumb");
+  BC.innerHTML = Breadcrumb;
+}
+
+
+// Fill the matrix with the children of this parent.
+// This given path identifies the parent and is used to create a link to the children.
+function FillMatrix(ParentPath)
+{
+  //Find this node and identify its proper path. Incorrect paths will be corrected.
+  [Parent, ParentPath] = FindTreeNode(ParentPath);
+
+  //Make sure to have a proper URL identifying this state.
+  SetURLParams(ParentPath);
+
+  SetBreadcrumb(ParentPath);
+
+  // Clear Matrix
+  for (Cell of document.querySelectorAll("#MastermindSolutionTreeExplorer .child"))
+  {
+    Cell.innerHTML = "";
+  }
+
+  // Add children to matrix
+  for (Child of Parent.children)
+  {
+    // Identify cell
+    CellID = GetBWStringLinear(Child.AnswerIdx)
+    Cell = document.getElementById(CellID);
+
+    // Insert name into the cell, possibly with link to next layer
+    if (Child.children !== undefined && Child.children.length > 0)
+    {
+      var NewLink = CreateNode('a');
+      NewLink.setAttribute('href', '#');
+      NewLink.setAttribute('onclick', CreateUpdateCall(ParentPath, Child.AnswerIdx));
+      NewLink.innerHTML = Child.name;
+      Cell.appendChild(NewLink);
+    }
+    else
+    {
+      Cell.innerHTML = Child.name;
+    }
+  }
+}
+
+
+// We start with the root.
+FillMatrix("");
+
+</script>
+
+</body>
+</html>
